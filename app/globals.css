@@ -133,7 +133,7 @@
 .brand-icon svg { width: 19px; height: 19px; }
 .brand-name { color: var(--foreground); font-size: 19px; font-weight: 690; letter-spacing: -1px; }
 .brand-name span { color: #8aa574; }
-.workspace-switcher { display: flex; width: 100%; align-items: center; gap: 10px; margin-top: 31px; padding: 10px 8px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); color: var(--foreground); text-align: left; cursor: pointer; }
+.workspace-switcher { display: flex; width: 100%; align-items: center; gap: 10px; margin-top: 31px; padding: 10px 8px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); color: var(--foreground); text-align: left; }
 .workspace-switcher > svg { width: 15px; height: 15px; margin-left: auto; color: var(--muted-foreground); }
 .workspace-avatar, .profile-avatar { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 9px; background: #e6ecda; color: #47664e; font-size: 11px; font-weight: 700; }
 .workspace-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
@@ -155,7 +155,7 @@
 .sidebar-bottom { display: flex; flex-direction: column; gap: 8px; }
 .sidebar-utility { display: flex; height: 36px; align-items: center; gap: 9px; padding: 0 10px; border: 0; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 11px; text-align: left; cursor: pointer; }
 .sidebar-utility svg { width: 15px; height: 15px; }.sidebar-utility svg:last-child { width: 13px; height: 13px; margin-left: auto; }
-.profile-button { display: flex; align-items: center; gap: 10px; margin-top: 3px; padding: 11px 4px 7px; border: 0; border-top: 1px solid var(--sidebar-border); background: transparent; text-align: left; cursor: pointer; }
+.profile-button { display: flex; align-items: center; gap: 10px; margin-top: 3px; padding: 11px 4px 7px; border: 0; border-top: 1px solid var(--sidebar-border); background: transparent; text-align: left; }
 .profile-avatar { border-radius: 50%; background: #e8dacc; color: #76543e; }
 .profile-button > svg { width: 16px; height: 16px; margin-left: auto; color: var(--muted-foreground); }
 .theme-switch { display: flex; height: 34px; align-items: center; gap: 9px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 10px; text-align: left; cursor: pointer; }
