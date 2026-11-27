@@ -4,6 +4,8 @@
 
 **Live app:** [TaskFlow on Vercel](https://build-taskflow-saas-one.vercel.app) — sign in to access a workspace.
 
+**Built by:** [itsdanielworksdev](https://github.com/itsdanielworksdev)
+
 TaskFlow is a project and task management web app built around a shared team workspace. It gives teams a focused overview of project progress and deadlines, with task-level status and priority tracking.
 
 ## What it does
