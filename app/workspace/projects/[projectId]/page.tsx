@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { ProjectDetail } from '@/components/taskflow/projects/project-detail'
+import { TaskWorkspace } from '@/components/taskflow/projects/task-workspace'
 import { ProjectFrame } from '@/components/taskflow/projects/project-frame'
 import { createClient } from '@/lib/supabase/server'
 
@@ -30,7 +31,7 @@ export default async function ProjectPage({ params }: Props) {
   ])
   if (!project) notFound()
 
-  const { data: tasks } = await supabase.from('tasks').select('id, title, status, priority, due_date').eq('project_id', project.id).eq('workspace_id', membership.workspace_id).order('due_date', { ascending: true, nullsFirst: false }).limit(30)
+  const { data: tasks } = await supabase.from('tasks').select('id, title, description, status, priority, due_date').eq('project_id', project.id).eq('workspace_id', membership.workspace_id).order('position', { ascending: true }).limit(100)
   const displayName = profile?.display_name || user.user_metadata?.display_name || user.email?.split('@')[0] || 'Teammate'
   const canManage = ['owner', 'admin'].includes(membership.role)
 

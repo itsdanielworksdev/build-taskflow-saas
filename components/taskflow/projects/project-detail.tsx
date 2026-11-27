@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { ArrowLeft, CalendarDays, CheckCircle2, Circle, Clock3, FolderKanban, ListTodo } from 'lucide-react'
+import { ArrowLeft, CalendarDays, CheckCircle2, Clock3, FolderKanban, ListTodo } from 'lucide-react'
 import { DeleteProjectForm, ProjectForm, type ProjectFields } from '@/components/taskflow/projects/project-form'
+import { TaskWorkspace } from '@/components/taskflow/projects/task-workspace'
 
-type ProjectTask = { id: string; title: string; status: string; priority: string; due_date: string | null }
+type ProjectTask = { id: string; title: string; description: string; status: string; priority: string; due_date: string | null }
 
 const dateFormatter = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' })
 
@@ -23,7 +24,7 @@ export function ProjectDetail({ project, tasks, canManage }: { project: ProjectF
     </section>
     <section className="tf-project-detail-grid">
       <article className="tf-panel tf-project-detail-panel"><div className="tf-panel-header"><div><span className="tf-panel-overline">PROJECT WORK</span><h2>Recent tasks</h2></div><span className="tf-record-count">{tasks.length} shown</span></div>
-        {tasks.length ? <ul className="tf-project-task-list">{tasks.map((task) => <li className="tf-project-task" key={task.id}><span className={`tf-task-state task-${task.status}`} aria-hidden="true">{task.status === 'completed' ? <CheckCircle2 /> : <Circle />}</span><span className="tf-task-copy"><strong>{task.title}</strong><small>{readableStatus(task.status)} <i /> {readableStatus(task.priority)}</small></span><time>{task.due_date ? dateFormatter.format(new Date(`${task.due_date}T12:00:00`)) : 'No due date'}</time></li>)}</ul> : <div className="tf-project-empty"><span className="tf-empty-icon"><ListTodo aria-hidden="true" /></span><strong>No tasks in this project yet</strong><p>Tasks linked to this project will appear here.</p></div>}
+        <TaskWorkspace projectId={project.id} tasks={tasks} />
       </article>
       <aside className="tf-panel tf-project-edit-panel"><div className="tf-panel-header"><div><span className="tf-panel-overline">PROJECT SETTINGS</span><h2>Details</h2></div></div><div className="tf-project-date-summary"><span><CalendarDays aria-hidden="true" /> Start date</span><strong>{project.start_date ? dateFormatter.format(new Date(`${project.start_date}T12:00:00`)) : 'Not set'}</strong></div><div className="tf-project-date-summary"><span><CalendarDays aria-hidden="true" /> Due date</span><strong>{project.due_date ? dateFormatter.format(new Date(`${project.due_date}T12:00:00`)) : 'Not set'}</strong></div>{canManage ? <><div className="tf-project-settings-divider" /><ProjectForm project={project} canManage={canManage} /><div className="tf-project-danger-zone"><div><strong>Delete this project</strong><p>Projects with tasks can’t be deleted.</p></div><DeleteProjectForm project={project} /></div></> : <p className="tf-project-permission">Project details can be changed by workspace owners and admins.</p>}</aside>
     </section>
