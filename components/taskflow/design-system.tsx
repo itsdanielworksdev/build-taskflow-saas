@@ -54,33 +54,33 @@ function Sidebar({ onThemeToggle, isDark }: { onThemeToggle: () => void; isDark:
     <aside className="sidebar">
       <div className="sidebar-top">
         <BrandMark />
-        <button className="workspace-switcher" type="button" aria-label="Current workspace: Studio North">
-          <span className="workspace-avatar">SN</span>
-          <span className="workspace-copy"><strong>Studio North</strong><small>Free workspace</small></span>
-          <ChevronDown aria-hidden="true" />
-        </button>
+          <div className="workspace-switcher" aria-label="Workspace switcher preview">
+            <span className="workspace-avatar">SN</span>
+            <span className="workspace-copy"><strong>Studio North</strong><small>Free workspace</small></span>
+            <ChevronDown aria-hidden="true" />
+          </div>
         <div className="sidebar-label">WORKSPACE</div>
         <nav aria-label="Main navigation" className="sidebar-nav">
           {navigation.map(({ label, icon: Icon, count }, index) => (
-            <a key={label} href="#design-system" className={`nav-item${index === 0 ? ' active' : ''}`} aria-current={index === 0 ? 'page' : undefined}>
+            <div key={label} className={`nav-item${index === 0 ? ' active' : ''}`} aria-current={index === 0 ? 'page' : undefined}>
               <Icon aria-hidden="true" />
               <span>{label}</span>
               {count && <span className="nav-count">{count}</span>}
-            </a>
+            </div>
           ))}
         </nav>
-        <div className="sidebar-label projects-label">YOUR PROJECTS <button type="button" aria-label="Add a project"><Plus /></button></div>
+        <div className="sidebar-label projects-label">YOUR PROJECTS <span className="project-add-icon" aria-hidden="true"><Plus /></span></div>
         <div className="project-link"><i className="project-dot dot-sage" />Studio website</div>
         <div className="project-link"><i className="project-dot dot-blue" />Mobile app</div>
         <div className="project-link"><i className="project-dot dot-peach" />Brand refresh</div>
       </div>
       <div className="sidebar-bottom">
-        <button className="sidebar-utility" type="button"><CircleHelp /> Help & support <ArrowRight /></button>
-        <button className="profile-button" type="button" aria-label="Profile: Alex Morgan">
+        <div className="sidebar-utility"><CircleHelp /> Help &amp; support <ArrowRight /></div>
+        <div className="profile-button" aria-label="Profile preview: Alex Morgan">
           <span className="profile-avatar">AM</span>
           <span className="workspace-copy"><strong>Alex Morgan</strong><small>alex@studionorth.co</small></span>
           <Settings2 aria-hidden="true" />
-        </button>
+        </div>
         <button className="theme-switch" type="button" onClick={onThemeToggle} aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}>
           {isDark ? <Sun /> : <Moon />}
           <span>{isDark ? 'Switch to light mode' : 'Switch to dark mode'}</span>
@@ -109,7 +109,7 @@ function ComponentSpecimens() {
     <section className="specimen-grid" aria-label="Interface component examples">
       <article className="specimen-card">
         <div className="specimen-heading"><div><span className="eyebrow">INTERACTIVE ELEMENTS</span><h3>Buttons & controls</h3></div><span className="specimen-index">01</span></div>
-        <div className="button-row"><button className="button-primary" type="button"><Plus /> New project</button><button className="button-secondary" type="button">Cancel</button><button className="icon-button" type="button" aria-label="Search"><Search /></button></div>
+        <div className="button-row" aria-label="Button style examples"><span className="button-primary"><Plus /> New project</span><span className="button-secondary">Cancel</span><span className="icon-button" aria-hidden="true"><Search /></span></div>
         <div className="control-divider" />
         <div className="search-control"><Search /><span>Search anything...</span><kbd><Command /> K</kbd></div>
         <p className="specimen-note">Confident actions, considered quiet states.</p>
@@ -166,7 +166,7 @@ export function DesignSystem() {
     <div className="app-shell">
       <Sidebar onThemeToggle={toggleTheme} isDark={isDark} />
       <div className="main-area">
-        <header className="topbar"><div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-separator">/</span><strong>Design foundations</strong></div><div className="topbar-actions"><button className="topbar-search" type="button"><Search /><span>Search</span><kbd><Command /> K</kbd></button><button className="notification-button" type="button" aria-label="Notifications, none new"><Bell /></button><span className="topbar-divider" /><span className="topbar-status"><i />All changes saved</span></div></header>
+        <header className="topbar"><div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-separator">/</span><strong>Design foundations</strong></div><div className="topbar-actions"><div className="topbar-search" aria-label="Search control preview"><Search /><span>Search</span><kbd><Command /> K</kbd></div><span className="notification-button" aria-label="Notification control preview"><Bell /></span><span className="topbar-divider" /><span className="topbar-status"><i />Design system preview</span></div></header>
         <main className="main-content"><FoundationContent /></main>
       </div>
     </div>
