@@ -85,7 +85,7 @@ export function TaskflowDashboard({
   const navigation = [
     { label: 'Overview', href: '#overview', icon: LayoutDashboard, active: true },
     { label: 'My tasks', href: '#my-tasks', icon: ListTodo },
-    { label: 'Projects', href: '#projects', icon: FolderKanban },
+    { label: 'Projects', href: '/workspace/projects', icon: FolderKanban },
     { label: 'Deadlines', href: '#deadlines', icon: CalendarDays },
     { label: 'Team', href: '#team', icon: Users2 },
   ]
@@ -109,7 +109,7 @@ export function TaskflowDashboard({
             ))}
           </nav>
           <div className="tf-project-heading"><p className="tf-sidebar-label">YOUR PROJECTS</p><a href="#projects" aria-label="View projects"><ArrowRight /></a></div>
-          {projects.length ? <div className="tf-project-links">{projects.slice(0, 4).map((project, index) => <a href="#projects" className="tf-project-link" key={project.id}><i className={`tf-project-dot tf-dot-${index % 3}`} /><span>{project.name}</span></a>)}</div> : <p className="tf-sidebar-empty">Projects you create will show here.</p>}
+          {projects.length ? <div className="tf-project-links">{projects.slice(0, 4).map((project, index) => <Link href={`/workspace/projects/${project.id}`} className="tf-project-link" key={project.id}><i className={`tf-project-dot tf-dot-${index % 3}`} /><span>{project.name}</span></Link>)}</div> : <p className="tf-sidebar-empty">Projects you create will show here.</p>}
         </div>
         <div className="tf-sidebar-bottom">
           <span className="tf-utility-link"><CircleHelp aria-hidden="true" /> Workspace help</span>
@@ -162,8 +162,8 @@ export function TaskflowDashboard({
           <section className="tf-bottom-grid">
             <article className="tf-panel tf-project-panel" id="projects">
               <div className="tf-panel-header"><div><span className="tf-panel-overline">TEAM PORTFOLIO</span><h2>Projects</h2></div><span className="tf-record-count">{projects.length} projects</span></div>
-              {projects.length ? <div className="tf-project-table-wrap"><table className="tf-project-table"><thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Due date</th><th scope="col"><span className="sr-only">Open project</span></th></tr></thead><tbody>{projects.slice(0, 5).map((project, index) => <tr key={project.id}><td><span className={`tf-project-symbol tf-dot-${index % 3}`}><FolderKanban aria-hidden="true" /></span><span className="tf-table-project-name">{project.name}</span></td><td><span className={`tf-project-status project-${project.status}`}><i />{readableStatus(project.status)}</span></td><td>{project.due_date ? dateFormatter.format(new Date(`${project.due_date}T12:00:00`)) : <span className="tf-muted">No date</span>}</td><td><span className="tf-row-action" aria-hidden="true"><MoreHorizontal /></span></td></tr>)}</tbody></table></div> : <div className="tf-empty-projects"><span className="tf-empty-icon"><FolderKanban aria-hidden="true" /></span><strong>Your projects start here</strong><p>Once projects are added to this workspace, you’ll see their status and deadlines here.</p></div>}
-              <a className="tf-panel-footer-link" href="#projects">Browse all projects <ArrowRight aria-hidden="true" /></a>
+              {projects.length ? <div className="tf-project-table-wrap"><table className="tf-project-table"><thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Due date</th><th scope="col"><span className="sr-only">Open project</span></th></tr></thead><tbody>{projects.slice(0, 5).map((project, index) => <tr key={project.id}><td><span className={`tf-project-symbol tf-dot-${index % 3}`}><FolderKanban aria-hidden="true" /></span><Link className="tf-table-project-name" href={`/workspace/projects/${project.id}`}>{project.name}</Link></td><td><span className={`tf-project-status project-${project.status}`}><i />{readableStatus(project.status)}</span></td><td>{project.due_date ? dateFormatter.format(new Date(`${project.due_date}T12:00:00`)) : <span className="tf-muted">No date</span>}</td><td><Link className="tf-row-action" href={`/workspace/projects/${project.id}`} aria-label={`Open ${project.name}`}><ArrowRight /></Link></td></tr>)}</tbody></table></div> : <div className="tf-empty-projects"><span className="tf-empty-icon"><FolderKanban aria-hidden="true" /></span><strong>Your projects start here</strong><p>Once projects are added to this workspace, you’ll see their status and deadlines here.</p></div>}
+              <Link className="tf-panel-footer-link" href="/workspace/projects">Browse all projects <ArrowRight aria-hidden="true" /></Link>
             </article>
             <article className="tf-panel tf-activity-panel" id="team">
               <div className="tf-panel-header"><div><span className="tf-panel-overline">THE LATEST</span><h2>Recent activity</h2></div><span className="tf-more-button" aria-hidden="true"><MoreHorizontal /></span></div>
@@ -175,7 +175,7 @@ export function TaskflowDashboard({
             <div className="tf-panel-header"><div><span className="tf-panel-overline">YOUR WORK QUEUE</span><h2 id="tasks-title">Tasks to keep moving</h2></div><span className="tf-record-count">{filteredTasks.length} tasks</span></div>
             {filteredTasks.length ? <div className="tf-task-list">{filteredTasks.slice(0, 6).map((task) => <article className="tf-task-row" key={task.id}><span className={`tf-task-state task-${task.status}`} aria-hidden="true">{task.status === 'completed' ? <Check /> : <span />}</span><span className="tf-task-copy"><strong>{task.title}</strong><small>{projectMap.get(task.project_id) ?? 'Project'} <i /> {readableStatus(task.status)}</small></span><span className={`tf-priority priority-${task.priority}`}>{readableStatus(task.priority)}</span><time>{task.due_date ? dateFormatter.format(new Date(`${task.due_date}T12:00:00`)) : 'No due date'}</time></article>)}</div> : <div className="tf-empty-task"><span className="tf-empty-icon"><ListTodo aria-hidden="true" /></span><strong>{query ? 'No matching tasks' : 'No tasks to show'}</strong><p>{query ? 'Try a different search term.' : 'Tasks assigned to you will appear in this list.'}</p></div>}
           </section>
-          <footer className="tf-dashboard-footer"><span><span className="tf-footer-mark"><Workflow aria-hidden="true" /></span> Thoughtfully made for teams that care.</span><span>TaskFlow <i>·</i> Stage 03</span></footer>
+          <footer className="tf-dashboard-footer"><span><span className="tf-footer-mark"><Workflow aria-hidden="true" /></span> Thoughtfully made for teams that care.</span><span>TaskFlow <i>·</i> Stage 04</span></footer>
         </main>
       </div>
     </div>
