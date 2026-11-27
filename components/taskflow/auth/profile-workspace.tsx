@@ -74,10 +74,10 @@ export function ProfileWorkspace({
     <main className="workspace-page">
       <header className="workspace-header">
         <BrandMark />
-        <Button variant="outline" onClick={signOut} disabled={pending}>
+        <div className="workspace-header-actions"><a href="/workspace" className="workspace-back-link">Back to overview</a><Button variant="outline" onClick={signOut} disabled={pending}>
           {pending ? <Spinner data-icon="inline-start" /> : <LogOut data-icon="inline-start" />}
           Sign out
-        </Button>
+        </Button></div>
       </header>
       <section className="workspace-content" aria-labelledby="workspace-title">
         <div className="workspace-heading">
