@@ -54,11 +54,40 @@ TaskFlow is a project and task management web app built around a shared team wor
 
 4. Open [http://localhost:3000](http://localhost:3000).
 
-## Supabase data requirements
+## Supabase database setup
 
-The application expects workspace and project data including `profiles`, `workspaces`, `workspace_members`, `projects`, `project_members`, `tasks`, and `activity_logs`, plus a `create_workspace` database function. Configure Supabase Auth email confirmation and the appropriate database policies for your project.
+The complete PostgreSQL schema, workspace-scoped row-level security policies, profile trigger, and indexes are versioned in `supabase/migrations/`. The baseline migration matches the foundation version already recorded in the connected Supabase project. A follow-up migration grants authenticated users the `UPDATE` privileges required by the profile, project, and task edit actions; RLS policies continue to restrict which rows they can change.
 
-**Database migrations and seed data are not included in this repository yet.** A Supabase project with the required schema and policies must be provisioned before all workspace features can run.
+### Local database
+
+1. Install Docker and start the local Supabase stack:
+
+   ```bash
+   pnpm dlx supabase start
+   ```
+
+2. Apply the migrations to the local database:
+
+   ```bash
+   pnpm dlx supabase db reset
+   ```
+
+3. Use the local Supabase URL and anon key printed by `supabase start` in the app's `.env.local`, then run `pnpm dev`.
+
+### Existing Supabase project
+
+Link the CLI to the intended project, then apply pending migrations:
+
+```bash
+pnpm dlx supabase link --project-ref <project-ref>
+pnpm dlx supabase db push
+```
+
+The connected project already records the baseline migration version, so the CLI will apply only migrations it has not recorded. Review migration output before applying changes to any other environment.
+
+### Optional local demo data
+
+`supabase/seed-demo.sql` is intentionally not run automatically. To use it, first create and confirm a test account through Supabase Auth, then in the same local database session set `app.seed_user_id` to that existing account&apos;s UUID and execute the seed file. It creates a dedicated `TaskFlow Demo Workspace` with one demo project and three tasks, is safe to rerun, and never creates auth users or modifies unrelated workspaces. Do not run the demo seed against production data.
 
 ## Project structure
 
@@ -79,4 +108,4 @@ lib/supabase/                Supabase browser and server clients
 
 ## Project status
 
-TaskFlow is an actively developed project. Authentication, workspace dashboards, project management, and task tracking are implemented; database setup and migrations remain external to this repository.
+TaskFlow is an actively developed project. Authentication, workspace dashboards, project management, task tracking, and reproducible Supabase database setup are included. The local demo seed is explicit and opt-in.
